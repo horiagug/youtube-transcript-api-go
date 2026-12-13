@@ -201,7 +201,7 @@ func (f *HTMLFetcher) FetchInnertubeData(ctx context.Context, videoID string, ap
 	}
 
 	if consentRequired(body) && cookie == nil {
-		cookie, err := f.createConsentCookie(videoID)
+		cookie, err := f.createConsentCookie(fmt.Sprintf(videoBaseUrl, videoID))
 		if err != nil {
 			return nil, fmt.Errorf("failed to create consent cookie: %w", err)
 		}
